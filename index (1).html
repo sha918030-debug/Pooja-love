@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Queen Pooja ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    background: black;
+}
+
+/* Intro Screen */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#intro h1 {
+    font-size: 45px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {opacity: 0.5;}
+}
+
+#main {
+    display: none;
+    padding-top: 40px;
+}
+
+/* Slideshow */
+.slideshow {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: auto;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff416c;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff416c;
+    color: white;
+}
+
+/* Falling Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>For My Queen Pooja ❤️</h1>
+    <button onclick="startLove()">Enter My Heart 💕</button>
+</div>
+
+<div id="main">
+    <h1 id="typeText"></h1>
+
+    <div class="slideshow">
+        <img src="pooja1.jpg" class="slide">
+        <img src="pooja2.jpg" class="slide">
+        <img src="pooja3.jpg" class="slide">
+    </div>
+
+    <p style="padding:20px; max-width:600px; margin:auto;">
+        Pooja ❤️ tum meri duniya ho.  
+        Tumhare bina sab adhura lagta hai.  
+        Main tumse hamesha pyaar karta rahunga. 💖
+    </p>
+
+    <button onclick="proposal()">Will You Be Mine Forever? 💍</button>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Intro Start
+function startLove() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    typeEffect();
+    startSlideshow();
+}
+
+// Typing Effect
+let text = "I Love You Pooja ❤️";
+let i = 0;
+function typeEffect() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 100);
+    }
+}
+
+// Slideshow
+let slides = document.getElementsByClassName("slide");
+let index = 0;
+function startSlideshow() {
+    setInterval(() => {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.opacity = "0";
+        }
+        slides[index].style.opacity = "1";
+        index = (index + 1) % slides.length;
+    }, 2000);
+}
+
+// Proposal Button
+function proposal() {
+    alert("Pooja ❤️ Kya tum hamesha mere saath rahogi? 💍");
+}
+
+// Falling Hearts
+for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>   
